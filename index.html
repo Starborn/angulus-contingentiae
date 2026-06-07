@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angulus Contingentiae — Pierre Ceffons di Clairvaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#efe6d2;
+    --parchment-deep:#e6d9bd;
+    --ink:#2c211a;
+    --ink-soft:#5b4a3a;
+    --vermilion:#a3301f;
+    --vermilion-soft:rgba(163,48,31,.18);
+    --gold:#9a7b25;
+    --gold-bright:#c79b34;
+    --rule:#b7a37e;
+    --line:#3a2c20;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(120% 90% at 50% -10%, #f6efdc 0%, var(--parchment) 45%, var(--parchment-deep) 100%);
+    color:var(--ink);
+    font-family:'EB Garamond', Georgia, serif;
+    font-size:18px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* faint vellum grain + foxing */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(circle at 18% 28%, rgba(120,90,40,.05) 0 2px, transparent 3px),
+      radial-gradient(circle at 78% 64%, rgba(120,90,40,.045) 0 2px, transparent 3px),
+      radial-gradient(circle at 44% 86%, rgba(120,90,40,.04) 0 2px, transparent 3px),
+      radial-gradient(circle at 62% 14%, rgba(120,90,40,.05) 0 1.5px, transparent 2.5px);
+    opacity:.9;
+  }
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:64px 26px 96px;}
+
+  /* ---- Header ---- */
+  header{text-align:center;border-bottom:2.5px double var(--rule);padding-bottom:34px;margin-bottom:14px;}
+  .rubric{font-family:'Cormorant SC',serif;letter-spacing:.22em;text-transform:uppercase;color:var(--vermilion);font-size:.8rem;font-weight:600;}
+  h1{font-family:'Cormorant',serif;font-weight:500;font-size:clamp(2.6rem,7vw,4.4rem);line-height:.98;margin:.18em 0 .12em;letter-spacing:.01em;}
+  h1 em{font-style:italic;color:var(--ink);}
+  .attest{font-style:italic;color:var(--ink-soft);font-size:1.02rem;max-width:34em;margin:.4em auto 0;}
+  .ms-ref{font-family:'Cormorant SC',serif;letter-spacing:.13em;font-size:.74rem;color:var(--gold);margin-top:1.1em;text-transform:uppercase;}
+
+  .dedication{text-align:center;font-style:italic;color:var(--vermilion);margin:30px 0 8px;font-size:1.05rem;}
+  .lede{font-size:1.12rem;color:var(--ink-soft);margin:26px auto 8px;max-width:40em;text-align:justify;}
+  .lede .drop{float:left;font-family:'Cormorant',serif;font-weight:600;color:var(--vermilion);font-size:3.5rem;line-height:.72;padding:.06em .12em 0 0;}
+
+  /* ---- Panels ---- */
+  .panel{
+    margin:54px 0;
+    background:linear-gradient(180deg, rgba(255,252,243,.55), rgba(244,236,218,.35));
+    border:1px solid var(--rule);
+    border-radius:3px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 10px 30px -22px rgba(60,40,20,.55);
+    padding:30px 30px 26px;
+  }
+  .panel-no{font-family:'Cormorant SC',serif;color:var(--gold);letter-spacing:.18em;font-size:.72rem;text-transform:uppercase;}
+  .panel h2{font-family:'Cormorant',serif;font-weight:500;font-size:clamp(1.7rem,4vw,2.3rem);margin:.05em 0 .1em;}
+  .panel h2 .it{font-style:italic;color:var(--vermilion);}
+  .panel p{margin:.5em 0;text-align:justify;}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;margin-top:14px;}
+  @media(max-width:680px){.grid{grid-template-columns:1fr;}}
+
+  figure{margin:0;}
+  svg{width:100%;height:auto;display:block;background:
+      linear-gradient(180deg,#fbf6ea,#f1e7cf);
+      border:1px solid var(--rule);border-radius:2px;}
+
+  .controls{margin-top:14px;}
+  .ctl{margin:14px 0;}
+  .ctl label{display:flex;justify-content:space-between;align-items:baseline;font-family:'Cormorant SC',serif;letter-spacing:.1em;font-size:.78rem;text-transform:uppercase;color:var(--ink-soft);}
+  .ctl label b{font-family:'EB Garamond',serif;font-weight:500;letter-spacing:0;text-transform:none;color:var(--vermilion);font-size:1.05rem;}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--rule);margin-top:9px;cursor:pointer;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--vermilion);border:2px solid #fbf6ea;box-shadow:0 1px 4px rgba(60,30,10,.4);}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--vermilion);border:2px solid #fbf6ea;}
+
+  .readout{font-style:italic;color:var(--ink-soft);border-left:2px solid var(--gold);padding:4px 0 4px 14px;margin-top:16px;min-height:3.2em;}
+  .readout b{color:var(--vermilion);font-style:normal;}
+
+  /* ---- Corollaria ---- */
+  .corollaria{margin-top:60px;border-top:2.5px double var(--rule);padding-top:34px;}
+  .corollaria h2{text-align:center;font-family:'Cormorant',serif;font-weight:500;font-size:2.2rem;margin:0 0 4px;}
+  .corollaria .sub{text-align:center;font-style:italic;color:var(--ink-soft);margin-bottom:8px;}
+  .thesis{text-align:center;color:var(--vermilion);font-family:'Cormorant',serif;font-size:1.35rem;font-style:italic;max-width:30em;margin:18px auto 30px;line-height:1.3;}
+  ol.cor{counter-reset:cor;list-style:none;padding:0;margin:0;}
+  ol.cor li{counter-increment:cor;position:relative;padding:14px 6px 14px 56px;border-bottom:1px dotted var(--rule);}
+  ol.cor li::before{content:counter(cor,upper-roman);position:absolute;left:0;top:13px;width:42px;text-align:right;font-family:'Cormorant',serif;color:var(--vermilion);font-size:1.25rem;font-weight:600;}
+  ol.cor li .cap{font-family:'Cormorant SC',serif;letter-spacing:.06em;color:var(--gold);font-size:.74rem;text-transform:uppercase;display:block;margin-bottom:2px;}
+  .editorial-note{margin-top:24px;background:rgba(163,48,31,.06);border:1px solid var(--vermilion-soft);border-radius:3px;padding:16px 20px;font-size:.95rem;color:var(--ink-soft);font-style:italic;}
+  .editorial-note b{color:var(--vermilion);font-style:normal;}
+
+  footer{margin-top:62px;text-align:center;color:var(--ink-soft);font-style:italic;font-size:.92rem;border-top:1px solid var(--rule);padding-top:22px;}
+  footer .mark{font-family:'Cormorant SC',serif;letter-spacing:.16em;font-style:normal;color:var(--gold);font-size:.74rem;text-transform:uppercase;display:block;margin-top:6px;}
+
+  /* svg label styling */
+  text{font-family:'EB Garamond',serif;}
+  .lbl{font-size:13px;fill:var(--ink-soft);}
+  .lbl-v{fill:var(--vermilion);font-style:italic;}
+  .lbl-g{fill:var(--gold);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="rubric">Lectura super Sententias · circa 1348</div>
+    <h1>Angulus <em>Contingentiae</em></h1>
+    <div class="attest">Pierre Ceffons di Clairvaux — sull&rsquo;angolo cornicolare e sugli <em>eccessi infiniti</em> entro il mondo creato</div>
+    <div class="ms-ref">Troyes, Médiathèque Jacques-Chirac, ms. 62 &nbsp;·&nbsp; In Primum Sent., dist. VIII, q. 2</div>
+  </header>
+
+  <p class="dedication">Per Andrea Nannini e i colleghi</p>
+
+  <p class="lede"><span class="drop">N</span>el cuore della teologia matematica di Ceffons sta una figura minuscola e vertiginosa: l&rsquo;angolo tra una linea curva e la sua tangente, nel punto in cui si toccano. È più piccolo di qualunque angolo rettilineo — eppure non è nulla, e diversi angoli curvi si confrontano fra loro. Da questa fessura il cistercense fa scaturire l&rsquo;infinito: non lo cerca soltanto in Dio, ma lo mostra <em>dentro</em> il cerchio finito. Muovi tu stesso le figure qui sotto.</p>
+
+  <!-- PANEL 1 -->
+  <section class="panel">
+    <div class="panel-no">Corollarium primum · la figura</div>
+    <h2>L&rsquo;angolo <span class="it">cornicolare</span></h2>
+    <div class="grid">
+      <figure>
+        <svg id="svgA" viewBox="0 0 600 360" aria-label="angolo di contingenza"></svg>
+      </figure>
+      <div>
+        <p>Un cerchio tocca la retta in un solo punto <em>P</em>. Tra l&rsquo;arco e la tangente resta una fessura a forma di corno: l&rsquo;<em>angulus contingentiae</em>.</p>
+        <p>Riduci il raggio: l&rsquo;arco si stacca più in fretta e il corno si apre. Allarga il raggio verso l&rsquo;infinito: l&rsquo;arco si appiattisce sulla retta e il corno svanisce.</p>
+        <div class="controls">
+          <div class="ctl">
+            <label>Raggio del cerchio <b id="valA">—</b></label>
+            <input id="radA" type="range" min="40" max="900" value="150">
+          </div>
+        </div>
+        <div class="readout" id="outA"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2 -->
+  <section class="panel">
+    <div class="panel-no">Corollarium secundum · il muro</div>
+    <h2>Il muro <span class="it">non-archimedeo</span></h2>
+    <div class="grid">
+      <figure>
+        <svg id="svgB" viewBox="0 0 600 360" aria-label="angolo retto contro corno"></svg>
+      </figure>
+      <div>
+        <p>Ecco un angolo <em>rettilineo</em> qualsiasi, fatto di due rette. Per quanto lo si stringa, presso <em>P</em> esso contiene sempre il corno: la retta sale linearmente, l&rsquo;arco solo quadraticamente.</p>
+        <p>L&rsquo;incrocio cade in <span class="lbl-v" style="font-style:italic">x*</span>. Stringi l&rsquo;angolo: <span class="lbl-v" style="font-style:italic">x*</span> rimpicciolisce — ma non tocca mai lo zero. Nessun multiplo del corno raggiunge il rettilineo. <em>Euclide</em> III, 16.</p>
+        <div class="controls">
+          <div class="ctl">
+            <label>Apertura dell&rsquo;angolo rettilineo <b id="valB">—</b></label>
+            <input id="angB" type="range" min="3" max="600" value="220">
+          </div>
+        </div>
+        <div class="readout" id="outB"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 3 -->
+  <section class="panel">
+    <div class="panel-no">Corollarium tertium · l&rsquo;eccesso</div>
+    <h2>L&rsquo;eccesso <span class="it">infinito</span></h2>
+    <div class="grid">
+      <figure>
+        <svg id="svgC" viewBox="0 0 600 360" aria-label="eccesso fra due corni"></svg>
+      </figure>
+      <div>
+        <p>Due cerchi toccano la retta nello stesso <em>P</em>. I loro corni non sono uguali: stanno in un rapporto determinato fra loro — quello delle curvature.</p>
+        <p>Avvicina il cerchio minore alla retta: il rapporto cresce senza limite. Un corno eccede l&rsquo;altro <em>infinitamente</em> — e tutto questo accade dentro una figura finita e creata.</p>
+        <div class="controls">
+          <div class="ctl">
+            <label>Cerchio maggiore <b id="valC1">—</b></label>
+            <input id="radC1" type="range" min="220" max="1400" value="700">
+          </div>
+          <div class="ctl">
+            <label>Cerchio minore <b id="valC2">—</b></label>
+            <input id="radC2" type="range" min="20" max="210" value="120">
+          </div>
+        </div>
+        <div class="readout" id="outC"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COROLLARIA -->
+  <section class="corollaria">
+    <h2>Corollaria</h2>
+    <div class="sub">la forma dell&rsquo;argomento, da Kilvington e Bradwardine al chiostro di Clairvaux</div>
+    <p class="thesis">&ldquo;Eccessi infiniti si trovano entro il mondo creato — non solo in Dio, ma nella stessa geometria delle linee curve.&rdquo;</p>
+    <ol class="cor">
+      <li><span class="cap">de magnitudine minima</span>L&rsquo;angolo di contingenza è una grandezza reale, eppure minore di ogni angolo rettilineo: vi sono dunque quantità nel continuo più piccole di qualunque grandezza retta assegnabile.</li>
+      <li><span class="cap">de proportione</span>Due angoli cornicolari stanno tra loro in un rapporto determinato (quello delle curvature), benché nessuno dei due abbia rapporto finito con un angolo rettilineo: ordine non-archimedeo entro una figura finita.</li>
+      <li><span class="cap">de excessu crescente</span>Quando il raggio diminuisce senza limite, l&rsquo;eccesso di un angolo di contingenza sull&rsquo;altro cresce senza limite: un eccesso infinito è esibito dentro il cerchio creato e finito.</li>
+      <li><span class="cap">de infinito in creatis</span>L&rsquo;infinito attuale — o almeno l&rsquo;eccesso infinito — non va cercato soltanto nell&rsquo;Increato: è mostrato nella creazione, nella geometria delle curve.</li>
+      <li><span class="cap">vestigium infiniti</span>Perciò il mondo finito contiene, dimostrabilmente, più del finito: vestigio dell&rsquo;infinito Creatore impresso nell&rsquo;ordine del creato.</li>
+    </ol>
+    <div class="editorial-note"><b>Nota redazionale.</b> I cinque enunciati qui sopra rendono la <em>forma logica</em> dell&rsquo;apparato cornicolare, fedele alla linea Kilvington → Bradwardine → Ceffons; non sostituiscono i ~19 corollari del testo. I corollari verbatim, dall&rsquo;edizione Nannini–Schabel (In Primum Sent., d. 8, q. 2), possono essere innestati qui uno per uno.</div>
+  </section>
+
+  <footer>
+    Una visualizzazione interattiva di un&rsquo;idea del XIV secolo — l&rsquo;angolo che è meno di ogni angolo, e da cui sgorga l&rsquo;infinito.
+    <span class="mark">Epistemic Systems Lab · Anthropomorphic Press</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const SVGNS="http://www.w3.org/2000/svg";
+  const W=600,H=360,LINE_Y=292,PX=300; // tangent line and point P
+
+  function el(tag,attrs){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+  function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);}
+
+  // shared: tangent line + point P + frame ticks
+  function baseScene(svg,{tangentLabel=true}={}){
+    // soft frame
+    svg.appendChild(el("rect",{x:0.5,y:0.5,width:W-1,height:H-1,fill:"none",stroke:"#b7a37e","stroke-width":1}));
+    // tangent line
+    svg.appendChild(el("line",{x1:30,y1:LINE_Y,x2:W-30,y2:LINE_Y,stroke:"var(--line)","stroke-width":1.4}));
+    // point P
+    svg.appendChild(el("circle",{cx:PX,cy:LINE_Y,r:3.4,fill:"var(--line)"}));
+    const tp=el("text",{x:PX+8,y:LINE_Y+18,class:"lbl"});tp.textContent="P";svg.appendChild(tp);
+    if(tangentLabel){const t=el("text",{x:W-34,y:LINE_Y-8,class:"lbl","text-anchor":"end"});t.textContent="tangens";svg.appendChild(t);}
+  }
+
+  // sample lower arc of circle tangent at P, center directly above P at distance rpx.
+  // returns array of [x,y] from P rightward until x>PX+span or y<topClip
+  function arcPoints(rpx,span,topClip,dir){
+    dir=dir||1; const cy=LINE_Y-rpx; const pts=[]; const N=160;
+    for(let i=0;i<=N;i++){
+      const t=(i/N)*(Math.PI/2);          // 0 -> bottom (P), pi/2 -> side
+      const x=PX+dir*rpx*Math.sin(t);
+      const y=cy+rpx*Math.cos(t);
+      if(dir>0 && x>PX+span) break;
+      if(dir<0 && x<PX-span) break;
+      if(y<topClip) break;
+      pts.push([x,y]);
+    }
+    return pts;
+  }
+  function path(pts){return pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(2)+" "+p[1].toFixed(2)).join(" ");}
+
+  /* ---------------- PANEL A ---------------- */
+  const radA=document.getElementById("radA"),valA=document.getElementById("valA"),outA=document.getElementById("outA"),svgA=document.getElementById("svgA");
+  function drawA(){
+    const rpx=+radA.value; clear(svgA); baseScene(svgA);
+    const span=250, topClip=24;
+    // both sides for the full horn
+    const ptsR=arcPoints(rpx,span,topClip,1);
+    const ptsL=arcPoints(rpx,span,topClip,-1);
+    // shade horn region (between arc and tangent) on the right
+    if(ptsR.length>1){
+      const last=ptsR[ptsR.length-1];
+      const d=path(ptsR)+" L "+last[0].toFixed(2)+" "+LINE_Y+" L "+PX+" "+LINE_Y+" Z";
+      svgA.appendChild(el("path",{d:d,fill:"rgba(163,48,31,.20)",stroke:"none"}));
+    }
+    // the arc itself (full visible circle portion)
+    svgA.appendChild(el("path",{d:path(ptsL.slice().reverse())+" "+path(ptsR).replace(/^M/,"L"),fill:"none",stroke:"var(--vermilion)","stroke-width":2}));
+    // center marker + radius hint when small enough to see
+    const cy=LINE_Y-rpx;
+    if(cy>20){
+      svgA.appendChild(el("line",{x1:PX,y1:LINE_Y,x2:PX,y2:cy,stroke:"var(--gold)","stroke-width":1,"stroke-dasharray":"3 4"}));
+      svgA.appendChild(el("circle",{cx:PX,cy:cy,r:2.4,fill:"var(--gold)"}));
+    }
+    // horn label
+    const hl=el("text",{x:PX+span*0.55,y:LINE_Y-14,class:"lbl lbl-v"});hl.textContent="angulus contingentiae";svgA.appendChild(hl);
+
+    // approximate horn "openness": curvature 1/r, normalized
+    const curv=1/rpx;
+    valA.textContent=(rpx/15).toFixed(0)+" unità";
+    let msg;
+    if(rpx<90) msg="Il corno è ampio: l&rsquo;arco fugge presto dalla tangente.";
+    else if(rpx<400) msg="Un corno modesto — eppure mai nullo.";
+    else msg="L&rsquo;arco quasi si confonde con la retta: il corno tende a sparire, ma non sparisce.";
+    outA.innerHTML="Curvatura <b>"+(curv*1000).toFixed(2)+"</b> &times;10&minus;&sup3; &nbsp;·&nbsp; "+msg;
+  }
+  radA.addEventListener("input",drawA);
+
+  /* ---------------- PANEL B ---------------- */
+  const angB=document.getElementById("angB"),valB=document.getElementById("valB"),outB=document.getElementById("outB"),svgB=document.getElementById("svgB");
+  const R_B=520; // fixed largeish radius so horn is subtle
+  function drawB(){
+    clear(svgB); baseScene(svgB);
+    // theta in radians: slider 3..600 -> 0.003..0.6 rad  (we keep it small)
+    const theta=(+angB.value)/1000;
+    const span=255, topClip=20;
+    // arc (right side only)
+    const pts=arcPoints(R_B,span,topClip,1);
+    // ray from P at angle theta above tangent (going up-right)
+    const L=span/Math.cos(theta);
+    const rx=PX+L*Math.cos(theta), ry=LINE_Y-L*Math.sin(theta);
+    // crossover x* = R*sin(2 theta) horizontal offset
+    const dxStar=R_B*Math.sin(2*theta);
+    const xStarClamped=Math.min(dxStar,span);
+    // shade rectilinear angle wedge up to x*
+    const heightAtStar=Math.tan(theta)*xStarClamped;
+    svgB.appendChild(el("path",{d:"M "+PX+" "+LINE_Y+" L "+(PX+xStarClamped).toFixed(2)+" "+(LINE_Y-heightAtStar).toFixed(2)+" L "+(PX+xStarClamped).toFixed(2)+" "+LINE_Y+" Z",fill:"rgba(154,123,37,.18)"}));
+    // horn shade under arc up to x*
+    const hornPts=pts.filter(p=>p[0]<=PX+xStarClamped);
+    if(hornPts.length>1){
+      const last=hornPts[hornPts.length-1];
+      svgB.appendChild(el("path",{d:path(hornPts)+" L "+last[0].toFixed(2)+" "+LINE_Y+" L "+PX+" "+LINE_Y+" Z",fill:"rgba(163,48,31,.28)"}));
+    }
+    // arc
+    svgB.appendChild(el("path",{d:path(pts),fill:"none",stroke:"var(--vermilion)","stroke-width":2}));
+    // ray
+    svgB.appendChild(el("line",{x1:PX,y1:LINE_Y,x2:rx,y2:ry,stroke:"var(--gold)","stroke-width":1.8}));
+    // x* marker
+    if(dxStar<=span){
+      const ys=LINE_Y-(R_B-Math.sqrt(R_B*R_B-dxStar*dxStar));
+      svgB.appendChild(el("circle",{cx:PX+dxStar,cy:ys,r:3.2,fill:"var(--ink)"}));
+      svgB.appendChild(el("line",{x1:PX+dxStar,y1:ys,x2:PX+dxStar,y2:LINE_Y,stroke:"var(--ink)","stroke-width":.8,"stroke-dasharray":"2 3"}));
+      const xt=el("text",{x:PX+dxStar+5,y:LINE_Y-5,class:"lbl"});xt.textContent="x*";svgB.appendChild(xt);
+    }
+    // labels
+    const rl=el("text",{x:rx-4,y:ry-6,class:"lbl lbl-g","text-anchor":"end"});rl.textContent="recta";svgB.appendChild(rl);
+
+    const deg=(theta*180/Math.PI);
+    valB.textContent=deg.toFixed(2)+"°";
+    const xStarUnits=(dxStar/15);
+    outB.innerHTML="Incrocio in x* = <b>"+xStarUnits.toFixed(2)+"</b> unità da P. "+
+      (deg<0.6
+        ? "Vedi: il rettilineo vince in una zona infinitesima &mdash; ma vince ancora."
+        : "Presso P il rettilineo contiene il corno; oltre x* l&rsquo;arco lo supera.");
+  }
+  angB.addEventListener("input",drawB);
+
+  /* ---------------- PANEL C ---------------- */
+  const radC1=document.getElementById("radC1"),radC2=document.getElementById("radC2"),
+        valC1=document.getElementById("valC1"),valC2=document.getElementById("valC2"),
+        outC=document.getElementById("outC"),svgC=document.getElementById("svgC");
+  function drawC(){
+    clear(svgC); baseScene(svgC);
+    let r1=+radC1.value, r2=+radC2.value; // r1 major, r2 minor
+    const span=255, topClip=20;
+    const pBig=arcPoints(r1,span,topClip,1);
+    const pSmall=arcPoints(r2,span,topClip,1);
+    // excess sliver: between small-arc (upper) and big-arc (lower) — small curves away faster so it's higher
+    if(pBig.length>1 && pSmall.length>1){
+      const xmax=Math.min(pBig[pBig.length-1][0],pSmall[pSmall.length-1][0]);
+      const bigClip=pBig.filter(p=>p[0]<=xmax);
+      const smallClip=pSmall.filter(p=>p[0]<=xmax);
+      const d=path(smallClip)+" "+path(bigClip.slice().reverse()).replace(/^M/,"L")+" Z";
+      svgC.appendChild(el("path",{d:d,fill:"rgba(199,155,52,.30)",stroke:"none"}));
+    }
+    // arcs
+    svgC.appendChild(el("path",{d:path(pBig),fill:"none",stroke:"var(--vermilion)","stroke-width":1.6,opacity:.55}));
+    svgC.appendChild(el("path",{d:path(pSmall),fill:"none",stroke:"var(--vermilion)","stroke-width":2.2}));
+    // labels
+    const lb=el("text",{x:pBig[pBig.length-1][0]-4,y:pBig[pBig.length-1][1]-6,class:"lbl","text-anchor":"end"});lb.textContent="cerchio maggiore";svgC.appendChild(lb);
+    const ls=el("text",{x:PX+70,y:LINE_Y-78,class:"lbl lbl-v"});ls.textContent="cerchio minore";svgC.appendChild(ls);
+    const le=el("text",{x:PX+span*0.5,y:LINE_Y-30,class:"lbl lbl-g"});le.textContent="excessus";svgC.appendChild(le);
+
+    const ratio=r1/r2; // ratio of angles of contingence = ratio of curvatures
+    valC1.textContent=(r1/15).toFixed(0)+" u";
+    valC2.textContent=(r2/15).toFixed(0)+" u";
+    outC.innerHTML="Rapporto fra gli angoli cornicolari: <b>"+ratio.toFixed(1)+" : 1</b>. "+
+      (ratio>40 ? "L&rsquo;eccesso cresce senza limite &mdash; <b>eccesso infinito</b> entro il finito."
+                : "Avvicina ancora il cerchio minore alla retta per veder crescere l&rsquo;eccesso.");
+  }
+  radC1.addEventListener("input",drawC);
+  radC2.addEventListener("input",drawC);
+
+  // init
+  drawA();drawB();drawC();
+})();
+</script>
+</body>
+</html>
